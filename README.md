@@ -12,16 +12,24 @@
 >    //npm.pkg.github.com/:_authToken=${GITHUB_PACKAGES_TOKEN}
 >    ```
 >
-> 2. Install the latest version: `pnpm add @bufferapp/bufflog@latest`.
-> 3. For local work, set `GITHUB_PACKAGES_TOKEN` to a personal access token with the `read:packages` scope.
-> 4. In CI, give the workflow `packages: read` permission. Then add your repository under "Manage Actions access" in the package settings on GitHub.
+> 2. For local work, set `GITHUB_PACKAGES_TOKEN` to a personal access token with the `read:packages` scope.
+> 3. In CI, give the workflow `packages: read` permission, and pass the token to the install step:
+>
+>    ```yaml
+>    env:
+>      GITHUB_PACKAGES_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+>    ```
+>
+>    Then add your repository under "Manage Actions access" in the package settings on GitHub.
+>
+> 4. Install the latest version: `pnpm add @bufferapp/bufflog@latest`.
 >
 > The default import and the API below still work. The README in `libraries/bufflog` has the current docs.
 
 logger for all javascript and typescript Buffer services
 
 ## Install
-`npm i @bufferapp/bufflog`
+Follow the steps in the banner above. Without the `.npmrc` lines, the install gets the old package from the public npm registry.
 
 ## Usage
 ```js
